@@ -1,0 +1,7 @@
+python 3.13.18 x86_64
+| N | payload (MB) | JSON parse (ms) | engine step, scan cycle (ms) | engine step, timer-only (ms) | total per poll (ms) | CPU share at 1 Hz |
+|---|---|---|---|---|---|---|
+| 254 | 0.03 | 0.2 | 0.1 | 0.0 | 0.3 | 0.0% |
+| 1000 | 0.12 | 0.7 | 0.3 | 0.1 | 1.0 | 0.1% |
+| 10000 | 1.25 | 8.5 | 4.9 | 1.7 | 13.4 | 1.3% |
+| 65000 | 8.14 | 63.6 | 51.8 | 12.4 | 115.4 | 11.5% |

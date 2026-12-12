@@ -1,0 +1,19 @@
+   -0.03  Internet Systems Consortium DHCP Client 4.4.3-P1
+   -0.03  Copyright 2004-2022 Internet Systems Consortium.
+   -0.03  All rights reserved.
+   -0.03  For info, please visit https://www.isc.org/software/dhcp/
+   -0.03  
+   -0.00  Listening on LPF/eth0/02:00:00:00:03:84
+   -0.00  Sending on   LPF/eth0/02:00:00:00:03:84
+   -0.00  Sending on   Socket/fallback
+   -0.00  DHCPDISCOVER on eth0 to 255.255.255.255 port 67 interval 5
+   -0.00  DHCPOFFER of 10.99.0.30 from 10.99.0.1
+   -0.00  DHCPREQUEST for 10.99.0.30 on eth0 to 255.255.255.255 port 67
+   -0.00  DHCPACK of 10.99.0.30 from 10.99.0.1
+    0.00  bound to 10.99.0.30 -- renewal in 27 seconds.
+   26.87  DHCPREQUEST for 10.99.0.30 on eth0 to 10.99.0.1 port 67
+   26.87  DHCPACK of 10.99.0.30 from 10.99.0.1
+   26.87  bound to 10.99.0.30 -- renewal in 25 seconds.
+   52.48  DHCPREQUEST for 10.99.0.30 on eth0 to 10.99.0.1 port 67
+   52.48  DHCPACK of 10.99.0.30 from 10.99.0.1
+   52.48  bound to 10.99.0.30 -- renewal in 26 seconds.

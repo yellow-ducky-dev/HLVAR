@@ -97,6 +97,14 @@ def assoc_iw(iface):
 def assoc_file(path):
     with open(path) as f: return {ln.strip().lower() for ln in f if ln.strip() and not ln.startswith("#")}
 
+def assoc_union(sources):
+    """Network-wide view: a station is associated if ANY access point lists it.  `sources` is a list of
+    zero-argument callables, one per AP/controller feed.  If any feed fails, the exception propagates and the
+    daemon takes no action in that cycle (an incomplete view must never cause a reclaim)."""
+    out = set()
+    for src in sources: out |= src()
+    return out
+
 # ------------------------------------------------------------------------ main
 def reclaim_safely(kea, d, associated_now, snapshot):
     """Race check immediately before deletion (paper Sec. 6.3)."""
@@ -113,7 +121,8 @@ def main(argv=None):
     ap.add_argument("--pool-size", type=int, required=True)
     ap.add_argument("--subnet-id", type=int)
     g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--iw-iface"); g.add_argument("--assoc-file")
+    g.add_argument("--iw-iface", action="append", help="repeatable: one per AP interface on this host")
+    g.add_argument("--assoc-file", action="append", help="repeatable: one association list per AP/controller feed")
     ap.add_argument("--interval", type=float, default=1.0)
     ap.add_argument("--grace", type=float, default=10.0)
     ap.add_argument("--trigger", type=float, default=0.10)
@@ -124,7 +133,8 @@ def main(argv=None):
     a = ap.parse_args(argv)
     kea = Kea(a.kea_url)
     eng = Engine(a.pool_size, a.trigger, a.target, a.grace)
-    get_assoc = (lambda: assoc_iw(a.iw_iface)) if a.iw_iface else (lambda: assoc_file(a.assoc_file))
+    feeds = [(lambda i=i: assoc_iw(i)) for i in a.iw_iface] if a.iw_iface else [(lambda f=f: assoc_file(f)) for f in a.assoc_file]
+    get_assoc = lambda: assoc_union(feeds)
     log = open(a.log, "a", buffering=1)
     while True:
         now = time.time()

@@ -134,5 +134,25 @@ class IntegrationTests(unittest.TestCase):
                 self.assertFalse(ok); self.assertEqual(why, "lease renewed during review")
         self.assertEqual(MockKea.deleted, [])
 
+class TestMultiAP(unittest.TestCase):
+    """Network-wide view across several access points (reviewer request: roaming between APs)."""
+    def test_roaming_station_is_never_unassociated(self):
+        # station m1 hands over from AP1 to AP2; at every instant at least one AP lists it
+        ap1, ap2 = {"m1"}, set()
+        union = lambda: H.assoc_union([lambda: set(ap1), lambda: set(ap2)])
+        eng = H.Engine(10, grace=5.0, cooldown=0.0); lease = [dict(ip="10.0.0.1", mac="m1", cltt=0, expiry=1e12)]
+        eng.step(0, lease, union())
+        ap2.add("m1"); eng.step(1, lease, union()); ap1.discard("m1")       # make-before-break
+        for t in range(2, 30): eng.step(t, lease, union())
+        self.assertEqual(eng.unassoc_since, {})
+
+    def test_single_ap_view_would_misjudge_roaming(self):
+        eng = H.Engine(10, grace=5.0, cooldown=0.0); lease = [dict(ip="10.0.0.1", mac="m1", cltt=0, expiry=1e12)]
+        eng.step(0, lease, set()); self.assertIn("10.0.0.1", eng.unassoc_since)   # AP1-only view after the client moved to AP2
+
+    def test_failed_feed_means_no_view_and_no_action(self):
+        def broken(): raise OSError("controller unreachable")
+        with self.assertRaises(OSError): H.assoc_union([lambda: {"m1"}, broken])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
