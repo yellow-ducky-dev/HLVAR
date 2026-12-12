@@ -1,3 +1,0 @@
-cond,trial,lease,grace,victim_ip,newcomer_ip,outcome,t_reclaim_to_event,recover_s,newcomer_same_ip,dup_window_s,dup_censored,ping_outage_s,t_reclaim_after_drop,t_reclaim_after_bind,t1_s,error
-A,1,60,5,10.99.0.29,,regrant_same,17.95,17.95,0,0.0,0,0.0,6.21,10.3,30.0,
-B,1,60,5,10.99.0.30,,regrant_same,1.46,1.46,0,0.0,0,0.0,9.87,30.36,30.0,
